@@ -39,15 +39,20 @@
         programs.zsh.enable = true;
 
         environment.systemPackages = [
+	    pkgs.btop
+	    pkgs.direnv
+	    pkgs.fzf
+	    pkgs.ripgrep
             pkgs.neofetch
             pkgs.neovim
-            pkgs.zed
+	    pkgs.starship
             pkgs.zellij
+	    pkgs._1password
         ];
     };
   in
   {
-    darwinConfigurations."$HOSTNAME" = nix-darwin.lib.darwinSystem {
+    darwinConfigurations.workaholic = nix-darwin.lib.darwinSystem {
       modules = [
          configuration
       ];
